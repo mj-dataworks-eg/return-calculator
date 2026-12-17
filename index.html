@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة العائد التراكمي</title>
+<meta name="description" content="حاسبة مجانية بالعربي تحسب العائد التراكمي على استثمارك شهر بشهر، وتوريك النتيجة النهائية والرسم البياني.">
+<meta property="og:title" content="حاسبة العائد التراكمي">
+<meta property="og:description" content="اعرف قيمة استثمارك بعد سنة أو عشر سنين لو كسبت نسبة شهريًا.">
+<style>
+:root{
+  --bg:#f6f8fc; --card:#ffffff; --ink:#0f172a; --muted:#5b6b85;
+  --line:#e2e8f2; --brand:#0e6ba8; --brand2:#12a3a3; --accent:#f59e0b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  padding:0 0 48px;
+}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px}
+header{padding:40px 0 22px;text-align:center}
+h1{font-size:clamp(24px,6vw,34px);font-weight:800;letter-spacing:-.3px;line-height:1.35}
+.lead{color:var(--muted);font-size:clamp(14px,3.7vw,17px);margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px;box-shadow:0 10px 30px rgba(15,23,42,.05)}
+.card + .card{margin-top:16px}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:7px;color:#243449}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+input,select{
+  width:100%;padding:13px 14px;font-size:17px;font-family:inherit;
+  border:1.5px solid var(--line);border-radius:13px;background:#fbfcfe;color:var(--ink);
+  outline:none;transition:border-color .15s, box-shadow .15s;
+}
+input:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(14,107,168,.10);background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:340px){.row{grid-template-columns:1fr}}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.res{background:linear-gradient(180deg,#f2f8fd,#eef6f6);border:1px solid #dbe9f3;border-radius:16px;padding:14px}
+.res.hero{grid-column:1/-1;background:linear-gradient(135deg,#0e6ba8,#12a3a3);border:none;color:#fff}
+.res .k{font-size:13px;opacity:.85;font-weight:600}
+.res .v{font-size:clamp(20px,5.5vw,27px);font-weight:800;margin-top:4px;letter-spacing:-.5px;direction:ltr;text-align:right;unicode-bidi:plaintext}
+.res.hero .v{font-size:clamp(26px,7.5vw,38px)}
+.res .s{font-size:12px;opacity:.75;margin-top:2px}
+svg{width:100%;height:auto;display:block;margin-top:6px}
+.cta{background:linear-gradient(135deg,#0b1b34,#12395f);color:#fff;border-radius:20px;padding:26px 20px;margin-top:16px;text-align:center}
+.cta h2{font-size:clamp(18px,4.8vw,23px);font-weight:800;line-height:1.5}
+.cta p{color:#b9cbe2;font-size:14.5px;margin-top:10px}
+.btn{display:inline-block;margin-top:18px;background:var(--accent);color:#2b1a00;text-decoration:none;font-weight:800;font-size:16.5px;padding:15px 26px;border-radius:14px;box-shadow:0 8px 22px rgba(245,158,11,.32)}
+.btn:active{transform:translateY(1px)}
+.mail{display:block;margin-top:12px;color:#9fb6d4;font-size:13.5px;direction:ltr}
+details{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+summary{cursor:pointer;font-weight:700;font-size:15px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--muted);font-weight:700;font-size:12.5px}
+td.num{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+.note{font-size:12.5px;color:var(--muted);margin-top:18px;line-height:1.9}
+footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>حاسبة العائد التراكمي</h1>
+  <p class="lead">شوف فلوسك بتبقى كام لو كسبت نسبة شهريًا، والربح بيتجمّع على نفسه شهر ورا شهر.</p>
+</header>
+
+<div class="card">
+  <div class="field">
+    <label for="capital">المبلغ اللي بتبدأ بيه</label>
+    <input id="capital" type="text" inputmode="decimal" value="10000" autocomplete="off">
+    <div class="hint">اكتب المبلغ بالجنيه أو بالدولار، زي ما تحب.</div>
+  </div>
+  <div class="row">
+    <div class="field">
+      <label for="rate">العائد الشهري %</label>
+      <input id="rate" type="text" inputmode="decimal" value="3" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="months">عدد الشهور</label>
+      <input id="months" type="text" inputmode="numeric" value="12" autocomplete="off">
+    </div>
+  </div>
+  <div class="field">
+    <label for="monthly">بتضيف كل شهر (اختياري)</label>
+    <input id="monthly" type="text" inputmode="decimal" value="0" autocomplete="off">
+  </div>
+</div>
+
+<div class="card">
+  <div class="results">
+    <div class="res hero">
+      <div class="k">القيمة النهائية</div>
+      <div class="v" id="final">—</div>
+      <div class="s" id="finalSub">—</div>
+    </div>
+    <div class="res">
+      <div class="k">إجمالي الربح</div>
+      <div class="v" id="profit">—</div>
+      <div class="s">قبل أي رسوم أو ضرائب</div>
+    </div>
+    <div class="res">
+      <div class="k">العائد التراكمي</div>
+      <div class="v" id="total">—</div>
+      <div class="s" id="totalSub">—</div>
+    </div>
+  </div>
+  <svg id="chart" viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="رسم بياني لنمو رأس المال">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#12a3a3" stop-opacity=".35"/>
+        <stop offset="100%" stop-color="#12a3a3" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <g id="grid" stroke="#e6edf6" stroke-width="1"></g>
+    <path id="area" fill="url(#g)" d=""></path>
+    <path id="line" fill="none" stroke="#0e6ba8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d=""></path>
+  </svg>
+  <div class="hint" id="chartNote">النمو شهر بشهر</div>
+</div>
+
+<details>
+  <summary>شوف الأرقام سنة بسنة</summary>
+  <table>
+    <thead><tr><th>السنة</th><th>القيمة في آخر السنة</th><th>الربح المتراكم</th></tr></thead>
+    <tbody id="yearly"></tbody>
+  </table>
+</details>
+
+<div class="cta">
+  <h2>عايز الحساب ده على بياناتك الحقيقية؟</h2>
+  <p>ابعتلي ملف المبيعات أو الأرقام اللي عندك، وأعملك تقرير أو حاسبة مخصوصة لشغلك، وأنا مش هطلب منك فلوس على أول نسخة.</p>
+  <a class="btn" id="ctaBtn" href="#">عايز نسخة على بياناتي</a>
+  <span class="mail">muhammedjebriel@outlook.com</span>
+</div>
+
+<p class="note">
+  الحاسبة دي أداة تقدير: بتفترض إن النسبة الشهرية ثابتة، والواقع مش كده غالبًا. النتيجة مش وعد بعائد ومش نصيحة استثمارية، ومفيش فيها رسوم أو ضرائب أو تضخم. استخدمها للمقارنة والتخطيط بس.
+</p>
+
+<footer>حاسبة العائد التراكمي — أداة مجانية</footer>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var cap=$('capital'), rate=$('rate'), mon=$('months'), add=$('monthly');
+  var fmt=new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
+  var fmt2=new Intl.NumberFormat('en-US',{maximumFractionDigits:1});
+
+  function num(el){
+    var v=(el.value||'').replace(/[^\d.\-]/g,'');
+    var n=parseFloat(v);
+    return isFinite(n)?n:0;
+  }
+  function fmtInput(el){
+    var raw=(el.value||'').replace(/[^\d.]/g,'');
+    var parts=raw.split('.');
+    var i=parts[0].replace(/^0+(?=\d)/,'');
+    var out=i?fmt.format(parseInt(i,10)):'';
+    if(parts.length>1) out+='.'+parts[1].slice(0,2);
+    el.value=out;
+  }
+
+  function calc(){
+    var c=num(cap), r=num(rate)/100, m=Math.max(0,Math.min(600,Math.round(num(mon)))), a=num(add);
+    var bal=c, pts=[c];
+    for(var i=0;i<m;i++){ bal=bal*(1+r)+a; pts.push(bal); }
+    var invested=c+a*m;
+    var profit=bal-invested;
+    var total=invested>0?(profit/invested*100):0;
+
+    $('final').textContent=fmt.format(Math.round(bal));
+    $('finalSub').textContent='رأس المال + الإضافات: '+fmt.format(Math.round(invested));
+    $('profit').textContent=(profit>=0?'+':'')+fmt.format(Math.round(profit));
+    $('total').textContent=(total>=0?'+':'')+fmt2.format(total)+'%';
+    $('totalSub').textContent='على مدى '+m+' شهر';
+
+    // chart
+    var max=Math.max.apply(null,pts), min=Math.min.apply(null,pts);
+    var W=600,H=190,padX=10,padY=14;
+    var span=(max-min)||1;
+    var d='';
+    pts.forEach(function(v,i){
+      var x=pts.length>1? padX+(i/(pts.length-1))*(W-padX*2) : W/2;   // time flows left -> right
+      var y=H-padY-((v-min)/span)*(H-padY*2);
+      d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)+' ';
+    });
+    $('line').setAttribute('d',d);
+    $('area').setAttribute('d',d+'L'+(W-padX)+' '+H+' L'+padX+' '+H+' Z');
+    var g='';
+    for(var k=0;k<3;k++){
+      var gy=(padY+((H-padY*2)/2)*k).toFixed(1);
+      g+='<line x1="'+padX+'" y1="'+gy+'" x2="'+(W-padX)+'" y2="'+gy+'"/>';
+    }
+    $('grid').innerHTML=g;
+
+    // yearly table
+    var rows='';
+    var years=Math.ceil(m/12);
+    if(years>0){
+      for(var y=1;y<=years;y++){
+        var idx=Math.min(12*y,m);
+        var v=pts[idx];
+        var inv=c+a*idx;
+        rows+='<tr><td>'+y+'</td><td class="num">'+fmt.format(Math.round(v))+'</td><td class="num">'+(v-inv>=0?'+':'')+fmt.format(Math.round(v-inv))+'</td></tr>';
+      }
+    } else {
+      rows='<tr><td colspan="3">اكتب عدد شهور أكبر من صفر</td></tr>';
+    }
+    $('yearly').innerHTML=rows;
+  }
+
+  [cap,add].forEach(function(el){
+    el.addEventListener('input',function(){fmtInput(el);calc()});
+    el.addEventListener('blur',function(){fmtInput(el);calc()});
+  });
+  [rate,mon].forEach(function(el){el.addEventListener('input',calc)});
+
+  var body='السلام عليكم،\nجربت حاسبة العائد التراكمي وعايز نسخة على بياناتي.\n\nنوع الشغل: \nالأرقام اللي عندي: ';
+  $('ctaBtn').href='mailto:muhammedjebriel@outlook.com?subject='+encodeURIComponent('عايز نسخة على بياناتي — حاسبة العائد التراكمي')+'&body='+encodeURIComponent(body);
+
+  fmtInput(cap);fmtInput(add);calc();
+})();
+</script>
+</body>
+</html>
